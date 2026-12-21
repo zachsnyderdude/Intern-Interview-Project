@@ -6,10 +6,15 @@
 // Class to start the CustomResponse
 class CustomResponse {
     // Constructor for the class
-    constructor(body, header, method) {
+    constructor(body, headers, status) {
         this.body = body;
-        this.header = header;
-        this.method = method;
+        this.status = {
+            "status codes": {
+                "200": "Success",
+                "401": "Unauthorized"
+            }
+        }
+        this.headers = headers;
     }
     // Method to get the body
 
@@ -22,3 +27,6 @@ class CustomResponse {
 
 
 // There is no methods needed for a response from the server
+
+
+export class CustomResponse{};

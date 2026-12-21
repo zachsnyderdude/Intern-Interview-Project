@@ -4,12 +4,13 @@
 // ---- Start of the Request Class ---- //
 
 // Class to start the CustomRequest
-class CustomRequest {
+export class CustomRequest {
     // Constructor for the class
-    constructor(body, header, method) {
-        this.body = body;
-        this.header = header;
+    constructor(path, method, headers, body) {
+        this.path = path;
+        this.headers = headers;
         this.method = method;
+        this.body = body;
     }
     // Method to get the body
 
@@ -18,4 +19,32 @@ class CustomRequest {
 
     }
 
+}
+
+// These request classes are here so when you send this data through each request to client.send(req) the client can find it.
+class CreateCustomerRequest {
+    
+    constructor(data) {
+    this.method = "POST";
+    this.path = "/customer/create";
+    this.data = data;
+    }
+}
+
+
+class GetCustomerRequest {
+
+    constructor() {
+    this.method = "GET";
+    this.path = "/customer/:customerId";
+    }
+}
+
+class UpdateCustomerRequest {
+    
+    constructor() {
+    this.method = "PATCH";
+    this.path = "/customer/";
+    this.data = "";
+    }
 }
