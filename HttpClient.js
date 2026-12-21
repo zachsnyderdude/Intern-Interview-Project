@@ -7,6 +7,7 @@
 import { CustomRequest, CreateCustomerRequest, GetCustomerRequest, UpdateCustomerRequest } from "./CustomRequest.js";
 import { CustomResponse, CreateCustomerResponse, GetCustomerResponse, UpdateCustomerResponse } from "./CustomResponse.js";
 
+// Complete client class. Includes being exported.
 export class HttpClient {
     
     // Constructor that will take the url and make it the default
@@ -27,15 +28,19 @@ export class HttpClient {
         const finalUrl = `${this.baseUrl}${req.path}`;
 
         // This is the config for what is being used inside fetch. I explain more below.
+        // The headers object in config is using the spread operator to unpack the objects data onto the headers in an way that will combine all your data together nicely.
         const config = {
             "method": req.method,
-            "headers": this.headers
+            "headers": {
+                ...this.headers,
+                ...req.headers
+            }
         }
 
         // This if statement is saying that if there is ANY data and the method that is passed through is not GET, then make the config body turn the data into a string and do nothing if not.
         // I'm doing this so if it IS a GET request instead of POST or PATCH, it catches it here and leaves the body OFF of the data because it doesn't need it.
-        if (req.data && (req.method.toUpperCase() !== "GET")) { 
-            config.body = JSON.stringify(req.data)
+        if (req.body && (req.method.toUpperCase() !== "GET")) { 
+            config.body = JSON.stringify(req.body)
         }
 
         // fetchReq is my request variable to use in the actual fetch function. I have used config from earlier, in the actual new Request() to give it to fetchReq so I can then use fetchReq in the fetch function.

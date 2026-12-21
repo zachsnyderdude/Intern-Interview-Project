@@ -1,11 +1,11 @@
 # My Intern Interview Project
 
-My name is Zach Snyder, I currently go to Lane Community College, and this was uploaded on December 20th of 2026. I am aspiring to become and intern at OCDLA in Eugene, Oregon.
+My name is Zach Snyder, I currently go to Lane Community College, and this was uploaded on December 20th of 2026. I am aspiring to become an intern at OCDLA in Eugene, Oregon.
 
 ## What is this project?
 I was assigned a project from my potential internship supervisor to complete before my interview so we could discuss the HTTP life cycle and all code pertaining to that idea.
 
-To clarify: I used AI, YouTube, MDN documents, and articles on Google to LEARN everything I didn’t know how to do, which included learning and understanding the HTTP life cycle (in depth) and how to write any of the actual code for the server, client, wrapper classes and the entry point. I did not have AI write anything for me. That is the whole point of this project, comprehensive discussion during the interview. For me, it was a lot of learning so I could then have a comprehensive discussing during the interview.
+To clarify: I used AI, YouTube, MDN documents, and articles on Google to LEARN everything I didn’t know how to do, which included learning and understanding the HTTP life cycle (in depth) and how to write any of the actual code for the server, client, wrapper classes and the entry point. I did not have AI write anything for me. That is the whole point of this project, comprehensive discussion during the interview. For me, it was a lot of learning so I could then have a comprehensive discussion during the interview.
 
 Below are the guidelines he provided for me and my potential future fellow intern. I have put it in as a markdown.
 
