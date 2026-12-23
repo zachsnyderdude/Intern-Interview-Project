@@ -4,7 +4,7 @@
 // ---- Start of the Response Wrapper Classes and Subclasses ---- //
 
 // Class to start the CustomResponse
-export class CustomResponse {
+export default class CustomResponse {
     // Constructor for the class
     constructor(body, headers, status) {
         this.body = body;
@@ -47,22 +47,4 @@ export class CustomResponse {
 
     // No setters needed as this is a response. It is not setting anything, it is just sending confirmation responses back.
 
-}
-
-export class CreateCustomerResponse extends CustomResponse {
-    constructor(body, headers, status) {
-        super(body, headers, status);
-    }
-}
-
-export class GetCustomerResponse extends CustomResponse {
-    constructor(body, headers, status) {
-        super(body, headers, status);
-    }
-}
-
-export class UpdateCustomerResponse extends CustomResponse {
-    constructor(body, headers, status) {
-        super(body, headers, status);
-    }
 }

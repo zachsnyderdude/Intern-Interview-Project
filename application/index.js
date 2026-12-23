@@ -3,10 +3,10 @@
 // This file, index.js, is the entry point that is run to start using the client (HttpClient.js)
 // ---- Start of the Entry Point ---- //
 
-import { CreateCustomerRequest } from "./CustomRequest.js";
-import { GetCustomerRequest } from "./CustomRequest.js";
-import { UpdateCustomerRequest } from "./CustomRequest.js";
-import { HttpClient } from "./HttpClient.js";
+import CreateCustomerRequest from "../modules/http/request/CreateCustomerRequest.js";
+import GetCustomerRequest from "../modules/http/request/GetCustomerRequest.js";
+import UpdateCustomerRequest from "../modules/http/request/UpdateCustomerRequest.js";
+import HttpClient from "../modules/http/HttpClient.js";
 
 let client = new HttpClient();
 

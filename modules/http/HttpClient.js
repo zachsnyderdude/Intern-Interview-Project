@@ -3,12 +3,10 @@
 // This file, HttpClient.js, is to keep my code that makes the class HttpClient which communicates with the endpoints we were given. AKA the client.
 // ---- Start of the Client ---- //
 
-// Imports from other files
-import { CustomRequest, CreateCustomerRequest, GetCustomerRequest, UpdateCustomerRequest } from "./CustomRequest.js";
-import { CustomResponse, CreateCustomerResponse, GetCustomerResponse, UpdateCustomerResponse } from "./CustomResponse.js";
+// Dynamic import is in the middle of the send() function. No imports up top here.
 
 // Complete client class. Includes being exported.
-export class HttpClient {
+export default class HttpClient {
     
     // Constructor that will take the url and make it the default
     constructor(baseUrl = "http://localhost:3000") {
@@ -52,6 +50,18 @@ export class HttpClient {
 
         console.log(fetchReq);
 
+        // Dynamic Importing
+
+        let nameSplit = req.constructor.name;
+
+        let nameReplace = nameSplit.replace("Request", "Response");  // Remove the word request from the string from step1
+
+        let modulePath = `./response/${nameReplace}.js`;
+
+        let importedModule = await import(modulePath);
+        let responseClass = importedModule.default;
+        console.log(responseClass);
+
         // Actual fetch function
         const response = await fetch(fetchReq);
 
@@ -70,20 +80,10 @@ export class HttpClient {
         const status = response.status;
         const headers = response.headers;
         
-
         // My if else statements where I am asking if the reqested data happens to be an instance of or "contains the info from" each of the Requests, then create a new response for that request with all the info from 
         // CustomResponse.js into the variable customResponse.
-        if (req instanceof CreateCustomerRequest) {
-            customResponse = new CreateCustomerResponse(body, headers, status);
-        } else if (req instanceof GetCustomerRequest) {
-            customResponse = new GetCustomerResponse(body, headers, status);
-        } else if (req instanceof UpdateCustomerRequest){
-            customResponse = new UpdateCustomerResponse(body, headers, status);
-        } else if (req instanceof CustomRequest) {
-            customResponse = new CustomResponse(body, headers, status);
-        } else {
 
-        }
+        customResponse = new responseClass(body, headers, status);
         
         console.log(customResponse);
 
