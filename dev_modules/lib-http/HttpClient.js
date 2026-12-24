@@ -56,9 +56,7 @@ export default class HttpClient {
 
         let nameReplace = nameSplit.replace("Request", "Response");  // Remove the word request from the string from step1
 
-        let modulePath = `./response/${nameReplace}.js`;
-
-        let importedModule = await import(modulePath);
+        let importedModule = await import(`./response/${nameReplace}.js`);
         let responseClass = importedModule.default;
         console.log(responseClass);
 

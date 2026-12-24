@@ -1,3 +1,4 @@
-# Ignoring node's bloat
+# Ignoring bloat
 
 node_modules/
+dist/

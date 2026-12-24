@@ -1,0 +1,17 @@
+{
+  "name": "intern-interview-project",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "webpack --config webpack.config.js",
+    "client": "node dist/bundle.js",
+    "server": "node src/app.js"
+  },
+  "devDependencies": {
+    "webpack": "^5.114.2",
+    "webpack-cli": "^7.3.3"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "lib-http": "file:dev_modules/lib-http"
+  }
+}
